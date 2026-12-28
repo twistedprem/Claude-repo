@@ -50,6 +50,16 @@ input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);c
 .step b{font:500 2.4rem 'Cormorant Garamond',serif;color:var(--gold)}
 #status{margin-top:12px;color:var(--gold-light);white-space:pre-line;user-select:all}
 footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--muted);font-size:.85rem}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.card{transition:.3s}.card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.card img,dialog img{width:100%;aspect-ratio:5/7;object-fit:cover;margin-bottom:18px}
+.card .btn{padding:10px 16px;margin:4px}
+dialog{margin:auto;width:min(460px,92vw);max-height:90vh;background:var(--panel);color:var(--text);border:1px solid var(--gold);padding:24px;text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog svg.watch{max-width:220px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left;margin:16px 0;font-size:.9rem}dt{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0;text-align:left;font-size:.9rem}
+.row button{background:none;border:0;color:var(--gold);cursor:pointer}
 @media(max-width:780px){.hero,.studio{grid-template-columns:1fr}.hero{padding:40px 0;text-align:center}.hero p{margin-inline:auto}.preview{top:84px;z-index:2;padding:8px;background:var(--panel)}.preview svg.watch{max-width:140px}}
 </style>
 </head>
@@ -57,7 +67,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
 
 <header><div class="wrap">
   <a class="brand" href="#top">PREM HOROLOGY</a>
-  <nav><a href="#collection">Collection</a><a href="#studio">Custom Studio</a><a href="#order">Order</a></nav>
+  <nav><a href="#collection">Collection</a><a href="#studio">Custom Studio</a><a href="#order">Bag (<span id="count">0</span>)</a></nav>
 </div></header>
 
 <main id="top">
@@ -73,7 +83,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
 
 <section id="collection"><div class="wrap">
   <h2>The <span class="gold">Collection</span></h2>
-  <p class="sub">Three starting points. Every one can be customised.</p>
+  <p class="sub">Signature designs. Every one can be customised.</p>
+  <div class="filters opts" id="filters"></div>
   <div class="grid" id="cards"></div>
 </div></section>
 
@@ -86,7 +97,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
       <div id="options"></div>
       <p>Estimated price</p>
       <div class="total" id="total" aria-live="polite"></div>
-      <a class="btn solid" href="#order">Order this build</a>
+      <a class="btn solid" href="#order">Order this build</a> <button class="btn" type="button" id="addBuild">Add to bag</button>
     </div>
   </div>
 </div></section>
@@ -103,6 +114,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
 
 <section id="order"><div class="wrap" style="max-width:620px">
   <h2>Place your <span class="gold">Order</span></h2>
+  <div id="bagList"></div>
   <p class="sub" id="summary"></p>
   <form id="form">
     <input id="name" placeholder="Your name" required aria-label="Your name">
@@ -113,6 +125,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:v
   <p id="status" aria-live="polite"></p>
 </div></section>
 </main>
+<dialog id="detail"></dialog>
 
 <footer><div class="wrap">
   <p class="brand">PREM HOROLOGY</p>
@@ -131,10 +144,14 @@ const OPTIONS = {
   "Hands": [["Gold","#e8c978",300],["Silver","#e4e6e9",0],["Black","#171614",0]],
   "Strap": [["Black leather","#181513",0],["Brown leather","#4a2c18",200],["Gold bracelet","#b8944d",2200],["Steel bracelet","#8e9196",1400]]
 };
+// To use a real photo, upload it to an "images" folder and set img:"images/sovereign.jpg"
 const MODELS = [
-  {name:"Sovereign", text:"Gold case, onyx dial, black leather.", pick:{Case:0,Dial:0,Hands:0,Strap:0}},
-  {name:"Verdant",   text:"Steel case, emerald dial, steel bracelet.", pick:{Case:1,Dial:1,Hands:1,Strap:3}},
-  {name:"Heritage",  text:"Gold case, ivory dial, brown leather.", pick:{Case:0,Dial:3,Hands:2,Strap:1}}
+  {name:"Sovereign", type:"Dress",     img:"", pick:{Case:0,Dial:0,Hands:0,Strap:0}},
+  {name:"Heritage",  type:"Dress",     img:"", pick:{Case:0,Dial:3,Hands:2,Strap:1}},
+  {name:"Verdant",   type:"Sport",     img:"", pick:{Case:1,Dial:1,Hands:1,Strap:3}},
+  {name:"Abyss",     type:"Sport",     img:"", pick:{Case:1,Dial:2,Hands:1,Strap:3}},
+  {name:"Imperial",  type:"Signature", img:"", pick:{Case:0,Dial:4,Hands:2,Strap:2}},
+  {name:"Eclipse",   type:"Signature", img:"", pick:{Case:2,Dial:0,Hands:0,Strap:0}}
 ];
 /* ====================== */
 
@@ -143,9 +160,11 @@ const money = n => "₹" + n.toLocaleString("en-IN");
 const price = p => Object.keys(OPTIONS).reduce((t,k) => t + OPTIONS[k][p[k]][2], BASE_PRICE);
 const describe = p => Object.keys(OPTIONS).map(k => `${k}: ${OPTIONS[k][p[k]][0]}`).join(", ");
 
+let count = 0;
 function watch(p){
   const [c,d,h,s] = ["Case","Dial","Hands","Strap"].map(k => OPTIONS[k][p[k]][1]);
   const metal = OPTIONS.Strap[p.Strap][0].includes("bracelet");
+  const uid = "w" + (++count);
   let marks = "";
   for(let i=0;i<60;i++){
     const hour = i%5===0;
@@ -155,12 +174,19 @@ function watch(p){
   if(metal) for(let y=12;y<420;y+=17) links += `<path d="M104 ${y}H196" stroke="#000" stroke-opacity=".35" stroke-width="2"/>`;
   else links = `<path d="M110 8V412M190 8V412" stroke="#d8c392" stroke-opacity=".4" stroke-dasharray="5 5"/>`;
   return `<svg class="watch" viewBox="0 0 300 420" role="img" aria-label="Watch preview. ${describe(p)}">
+    <defs>
+      <linearGradient id="${uid}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".65" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+      <radialGradient id="${uid}d" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+    </defs>
     <rect x="100" y="0" width="100" height="420" rx="10" fill="${s}"/>${links}
+    <path d="M94 128L108 80H134L130 112ZM206 128L192 80H166L170 112ZM94 292L108 340H134L130 308ZM206 292L192 340H166L170 308Z" fill="${c}"/>
     <rect x="261" y="196" width="20" height="28" rx="4" fill="${c}"/>
-    <circle cx="150" cy="210" r="115" fill="${c}"/>
+    <circle cx="150" cy="210" r="115" fill="${c}"/><circle cx="150" cy="210" r="115" fill="url(#${uid}m)"/>
     <circle cx="150" cy="210" r="107" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>
     <circle cx="150" cy="210" r="96" fill="${d}" stroke="#000" stroke-opacity=".4" stroke-width="3"/>
+    <circle cx="150" cy="210" r="96" fill="url(#${uid}d)"/>
     ${marks}
+    <rect x="203" y="201" width="24" height="18" fill="#f4efe2"/><text x="215" y="214" text-anchor="middle" font-size="11" fill="#111">28</text>
     <text x="150" y="172" text-anchor="middle" fill="${h}" font-family="Cormorant Garamond,serif" font-size="17" letter-spacing="4">PREM</text>
     <text x="150" y="255" text-anchor="middle" fill="${h}" font-family="Jost,sans-serif" font-size="8" letter-spacing="3">CUSTOM</text>
     <g stroke="${h}" stroke-linecap="round">
@@ -169,6 +195,7 @@ function watch(p){
       <line class="sec" x1="150" y1="228" x2="150" y2="125" stroke-width="1.5"/>
     </g>
     <circle cx="150" cy="210" r="6" fill="${h}"/>
+    <path d="M70 180Q100 120 175 122Q110 140 70 180Z" fill="#fff" opacity=".12"/>
   </svg>`;
 }
 
@@ -177,27 +204,63 @@ let build = {...MODELS[0].pick};
 function render(){
   $("preview").innerHTML = watch(build);
   $("total").textContent = money(price(build));
-  $("summary").textContent = describe(build) + ". Estimate " + money(price(build));
   document.querySelectorAll("#options button").forEach(b =>
     b.setAttribute("aria-pressed", build[b.dataset.key] == b.dataset.i));
 }
 
 $("heroWatch").innerHTML = watch(MODELS[0].pick);
-$("cards").innerHTML = MODELS.map((m,i) => `<article class="card">${watch(m.pick)}<h3>${m.name}</h3><p>${m.text}</p><div class="price">From ${money(price(m.pick))}</div><button class="btn" data-model="${i}">Customise</button></article>`).join("");
+const picture = m => m.img ? `<img src="${m.img}" alt="${m.name} watch">` : watch(m.pick);
+const clean = t => t.replace(/[<>&]/g, "");
+
+function showCards(type){
+  $("cards").innerHTML = MODELS.map((m,i) => type !== "All" && m.type !== type ? "" :
+    `<article class="card">${picture(m)}<h3>${m.name}</h3><p>${m.type} collection</p><div class="price">${money(price(m.pick))}</div><button class="btn" data-view="${i}">Details</button><button class="btn" data-add="${i}">Add to bag</button></article>`).join("");
+  $("filters").innerHTML = ["All",...new Set(MODELS.map(m => m.type))].map(t => `<button type="button" data-filter="${t}" aria-pressed="${t===type}">${t}</button>`).join("");
+}
+showCards("All");
+
+let bag = [];
+try { bag = JSON.parse(localStorage.getItem("bag")) || []; } catch(e) {}
+const bagTotal = () => bag.reduce((t,x) => t + price(x.pick), 0);
+const bagText = () => bag.map(x => `${x.name} (${describe(x.pick)}) ${money(price(x.pick))}`).join("\n");
+
+function showBag(){
+  $("count").textContent = bag.length;
+  $("bagList").innerHTML = bag.map((x,i) => `<div class="row"><span><b>${clean(x.name)}</b><br>${describe(x.pick)}</span><span>${money(price(x.pick))} <button type="button" data-remove="${i}" aria-label="Remove">✕</button></span></div>`).join("");
+  $("summary").textContent = bag.length ? "Estimated total " + money(bagTotal()) : "Your bag is empty. Add a watch to send an enquiry.";
+  try { localStorage.setItem("bag", JSON.stringify(bag)); } catch(e) {}
+}
+function add(name, pick){ bag.push({name, pick:{...pick}}); showBag(); }
+
+function view(i){
+  const m = MODELS[i];
+  $("detail").innerHTML = `${picture(m)}<h3>${m.name}</h3><dl>${Object.keys(OPTIONS).map(k => `<dt>${k}</dt><dd>${OPTIONS[k][m.pick[k]][0]}</dd>`).join("")}</dl><div class="price">${money(price(m.pick))}</div><button class="btn" data-add="${i}">Add to bag</button> <button class="btn" data-model="${i}">Customise</button> <button class="btn" data-close="1">Close</button>`;
+  $("detail").showModal();
+}
+
 $("options").innerHTML = Object.entries(OPTIONS).map(([k,list]) => `<fieldset><legend>${k}</legend><div class="opts">${list.map((o,i) => `<button type="button" data-key="${k}" data-i="${i}">${o[0]}</button>`).join("")}</div></fieldset>`).join("");
+
+$("addBuild").addEventListener("click", () => { add("Custom build", build); $("order").scrollIntoView(); });
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button");
   if(!b) return;
-  if(b.dataset.key){ build[b.dataset.key] = +b.dataset.i; render(); }
-  if(b.dataset.model){ build = {...MODELS[b.dataset.model].pick}; render(); $("studio").scrollIntoView(); }
+  const d = b.dataset;
+  if(d.key){ build[d.key] = +d.i; render(); }
+  if(d.filter) showCards(d.filter);
+  if(d.view) view(+d.view);
+  if(d.add){ add(MODELS[d.add].name, MODELS[d.add].pick); b.textContent = "Added ✓"; }
+  if(d.remove){ bag.splice(+d.remove, 1); showBag(); }
+  if(d.close) $("detail").close();
+  if(d.model){ build = {...MODELS[d.model].pick}; render(); $("detail").close(); $("studio").scrollIntoView(); }
 });
 
 $("form").addEventListener("submit", e => {
   e.preventDefault();
-  const msg = `Hello, I want a custom watch.\n${describe(build)}\nEstimate: ${money(price(build))}\nName: ${$("name").value}\nCity: ${$("city").value}\nRequest: ${$("note").value || "None"}`;
+  if(!bag.length){ $("status").textContent = "Add a watch to your bag first."; return; }
+  const msg = `Hello, I want to order.\n${bagText()}\nEstimated total: ${money(bagTotal())}\nName: ${$("name").value}\nCity: ${$("city").value}\nRequest: ${$("note").value || "None"}`;
   if(WHATSAPP){ window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank"); }
-  else { $("status").textContent = "Online ordering is not set up yet. Copy your build:\n\n" + msg; }
+  else { $("status").textContent = "Online ordering is not set up yet. Copy your order:\n\n" + msg; }
 });
 
 // live ticking second hand
@@ -207,6 +270,7 @@ setInterval(() => {
 }, 250);
 
 render();
+showBag();
 </script>
 </body>
 </html>
