@@ -76,6 +76,66 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 @media(max-width:780px){section{padding:64px 0}.hero,.studio{grid-template-columns:1fr}.hero{padding:40px 0;text-align:center}.hero p{margin-inline:auto}.preview{top:84px;z-index:2;padding:8px;background:var(--panel)}.preview svg.watch{max-width:140px}}
+/* clean retail layout */
+:root{--black:#fff;--panel:#f6f4f0;--text:#141210;--muted:#6b665d;--gold:#93702c;--gold-light:#141210;--line:#e4dfd4}
+body{font-weight:300}
+h1,h2,h3,.brand{font-family:Jost,system-ui,sans-serif;font-weight:400}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:.14em;text-transform:uppercase}
+h2 .gold{background:none;color:inherit}
+h2::after{width:36px;height:2px;margin:14px auto}
+.top{background:#0d0c0a;color:#e8cf8f}
+header{background:rgba(255,255,255,.96)}
+header .wrap{flex-direction:column;gap:6px}
+.brand{letter-spacing:.34em}
+nav{justify-content:center;flex-wrap:wrap;color:#141210}
+nav a:hover{color:var(--gold)}
+.stage{background:radial-gradient(ellipse at 72% 45%,#3a2e17,transparent 60%),#0d0c0a;color:#f4efe3}
+.stage .hero{min-height:78vh}
+.stage h1{font-weight:300;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(2.1rem,5vw,3.8rem)}
+.stage p{color:#bdb5a3}
+.stage .eyebrow{color:#d8b96a!important}
+.stage .btn{border-color:#e8cf8f;color:#f4efe3}
+.stage .btn.solid,.stage .btn:hover{color:#0d0c0a;background:#e8cf8f;border-color:#e8cf8f}
+.strip{font:400 .75rem Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#141210}
+section{padding:80px 0}
+section.alt{background:#f6f4f0}
+.btn{border-color:#141210;color:#141210;padding:12px 24px}
+.btn:hover,.btn.solid{background:#141210;color:#fff;border-color:#141210}
+.btn:disabled{opacity:.35;cursor:default}
+.card{background:#f6f4f0;border:0;box-shadow:none}
+.card:hover{transform:none;box-shadow:0 12px 34px rgba(0,0,0,.1)}
+.alt .card{background:#fff}
+.card h3{text-transform:uppercase;letter-spacing:.14em;font-size:1.15rem}
+.card label{display:block;margin-top:12px;font-size:.8rem;color:var(--muted)}
+.card label input{width:auto;margin:0 6px 0 0;accent-color:#141210}
+.card svg.watch,svg.watch{filter:drop-shadow(0 18px 18px rgba(0,0,0,.28))}
+.compare{text-align:center;margin-top:28px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.tile{background:#f6f4f0;border:0;padding:30px 12px;cursor:pointer;font:400 1rem Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#141210}
+.tile .pic{display:block;margin-bottom:16px}.tile svg.watch{max-width:190px}.tile img{width:100%}
+.tile b{display:block;font-weight:400}.tile u{display:block;font-size:.7rem;color:var(--muted);margin-top:6px}
+.preview{background:#f6f4f0}
+.opts button[aria-pressed=true]{border-color:#141210;background:#141210;color:#fff}
+input,textarea{background:#fff}
+summary,.total,.step b{font-family:Jost,sans-serif;font-weight:400}
+dialog{background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.75rem;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 3px;width:25%;vertical-align:middle}
+td svg.watch,dialog td svg.watch{width:100%}td img{width:100%}
+footer{background:#0d0c0a;color:#a49c8a;text-align:left}
+footer .brand{color:#e8cf8f;margin:30px 0 8px}
+footer h4{color:#f4efe3;font-weight:400;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+footer a{display:block;padding:3px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
+@media(max-width:780px){
+section{padding:52px 0}.stage .hero{min-height:0}
+header .wrap{padding:10px 0}nav{gap:10px;font-size:.6rem;letter-spacing:.1em}
+.tiles{gap:8px}.tile{padding:16px 4px;font-size:.72rem;letter-spacing:.12em}
+#cards{grid-template-columns:1fr 1fr;gap:8px}
+#cards .card{padding:12px 6px}#cards .card h3{font-size:.85rem}#cards .card p{font-size:.75rem}
+#cards .btn{display:block;width:100%;margin:6px 0 0;padding:9px 4px;font-size:.65rem}
+.preview{top:110px;background:#f6f4f0}
+}
 </style>
 </head>
 <body>
@@ -83,7 +143,7 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0}
 <div class="top">Built to order · Designed by you</div>
 <header><div class="wrap">
   <a class="brand" href="#top">PREM HOROLOGY</a>
-  <nav><a href="#collection">Collection</a><a href="#studio">Custom Studio</a><a href="#order">Bag (<span id="count">0</span>)</a></nav>
+  <nav><a href="#collection">Watches</a><a href="#categories">Collections</a><a href="#studio">Custom Studio</a><a href="#order">Bag (<span id="count">0</span>)</a></nav>
 </div></header>
 
 <main id="top">
@@ -99,11 +159,21 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0}
 </div></div>
 <div class="strip"><span>Your dial</span><span>Your case</span><span>Your strap</span><span>Your story</span></div>
 
+<section id="categories"><div class="wrap">
+  <h2>Our Collections</h2>
+  <div class="tiles">
+    <button type="button" class="tile" data-filter="Dress" data-go="1"><span class="pic" data-model-pic="0"></span><b>Dress</b><u>Discover</u></button>
+    <button type="button" class="tile" data-filter="Sport" data-go="1"><span class="pic" data-model-pic="2"></span><b>Sport</b><u>Discover</u></button>
+    <button type="button" class="tile" data-filter="Signature" data-go="1"><span class="pic" data-model-pic="4"></span><b>Signature</b><u>Discover</u></button>
+  </div>
+</div></section>
+
 <section id="collection"><div class="wrap">
   <h2>The <span class="gold">Collection</span></h2>
   <p class="sub">Signature designs. Every one can be customised.</p>
   <div class="filters opts" id="filters"></div>
   <div class="grid" id="cards"></div>
+  <p class="compare"><button class="btn" type="button" id="compareBtn" disabled>Compare (0)</button></p>
 </div></section>
 
 <section id="studio"><div class="wrap">
@@ -159,7 +229,7 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0}
   </div>
 </div></section>
 
-<section class="alt"><div class="wrap" style="max-width:760px">
+<section class="alt" id="faq"><div class="wrap" style="max-width:760px">
   <h2>Care &amp; <span class="gold">Questions</span></h2>
   <p class="sub">Good to know before you order.</p>
   <details><summary>How long does a build take?</summary><p>It depends on the parts you choose. We confirm the delivery date before you pay.</p></details>
@@ -184,6 +254,11 @@ input[type=range]{accent-color:var(--gold);padding:0;border:0}
 <dialog id="detail"></dialog>
 
 <footer><div class="wrap">
+  <div class="cols">
+    <div><h4>Watches</h4><a href="#categories">Collections</a><a href="#collection">All models</a><a href="#studio">Custom Studio</a></div>
+    <div><h4>Services</h4><a href="#size">Size guide</a><a href="#engrave">Engraving</a><a href="#order">Order enquiry</a></div>
+    <div><h4>Help</h4><a href="#faq">Care and questions</a></div>
+  </div>
   <p class="brand">PREM HOROLOGY</p>
   <p>Independent custom watch studio. Not affiliated with any watch brand. Prices are estimates until confirmed.</p>
 </div></footer>
@@ -291,12 +366,28 @@ $("heroWatch").innerHTML = watch(MODELS[0].pick);
 const picture = m => m.img ? `<img src="${m.img}" alt="${m.name} watch">` : watch(m.pick);
 const clean = t => t.replace(/[<>&]/g, "");
 
+const picked = new Set();
 function showCards(type){
   $("cards").innerHTML = MODELS.map((m,i) => type !== "All" && m.type !== type ? "" :
-    `<article class="card">${picture(m)}<h3>${m.name}</h3><p>${m.type} collection</p><div class="price">${money(price(m.pick))}</div><button class="btn" data-view="${i}">Details</button><button class="btn" data-add="${i}">Add to bag</button></article>`).join("");
+    `<article class="card">${picture(m)}<h3>${m.name}</h3><p>${m.type} collection</p><div class="price">${money(price(m.pick))}</div><button class="btn" data-view="${i}">Details</button><button class="btn" data-add="${i}">Add to bag</button><label><input type="checkbox" data-compare="${i}" ${picked.has(i)?"checked":""}> Compare</label></article>`).join("");
   $("filters").innerHTML = ["All",...new Set(MODELS.map(m => m.type))].map(t => `<button type="button" data-filter="${t}" aria-pressed="${t===type}">${t}</button>`).join("");
 }
 showCards("All");
+document.querySelectorAll("[data-model-pic]").forEach(el => el.innerHTML = picture(MODELS[el.dataset.modelPic]));
+
+$("cards").addEventListener("change", e => {
+  const i = +e.target.dataset.compare;
+  if(e.target.checked && picked.size === 3){ e.target.checked = false; return; }
+  e.target.checked ? picked.add(i) : picked.delete(i);
+  $("compareBtn").textContent = `Compare (${picked.size})`;
+  $("compareBtn").disabled = picked.size < 2;
+});
+$("compareBtn").addEventListener("click", () => {
+  const list = [...picked].map(i => MODELS[i]);
+  const row = (label, f) => `<tr><th>${label}</th>${list.map(m => `<td>${f(m)}</td>`).join("")}</tr>`;
+  $("detail").innerHTML = `<h3>Compare</h3><table>${row("", picture)}${row("Model", m => m.name)}${Object.keys(OPTIONS).map(k => row(k, m => OPTIONS[k][m.pick[k]][0])).join("")}${row("Price", m => money(price(m.pick)))}</table><button class="btn" data-close="1">Close</button>`;
+  $("detail").showModal();
+});
 
 let bag = [];
 try { bag = JSON.parse(localStorage.getItem("bag")) || []; } catch(e) {}
@@ -327,6 +418,7 @@ document.addEventListener("click", e => {
   const d = b.dataset;
   if(d.key){ build[d.key] = +d.i; render(); }
   if(d.filter) showCards(d.filter);
+  if(d.go) $("collection").scrollIntoView();
   if(d.view) view(+d.view);
   if(d.add){ add(MODELS[d.add].name, MODELS[d.add].pick); b.textContent = "Added ✓"; }
   if(d.remove){ bag.splice(+d.remove, 1); showBag(); }
