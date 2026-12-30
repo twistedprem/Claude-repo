@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prem Horology | Custom Premium Watches</title>
+<title>Medusa Watches | Custom Premium Watches</title>
 <meta name="description" content="Custom and modded watches, built to order. Design your dial, case, hands and strap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -136,13 +136,19 @@ header .wrap{padding:10px 0}nav{gap:10px;font-size:.6rem;letter-spacing:.1em}
 #cards .btn{display:block;width:100%;margin:6px 0 0;padding:9px 4px;font-size:.65rem}
 .preview{top:110px;background:#f6f4f0}
 }
+.tools{display:flex;gap:8px;max-width:520px;margin:0 auto 28px}
+.tools input,.tools select{margin:0;padding:10px;border:1px solid var(--line);background:#fff;color:#141210;font:inherit;font-size:.85rem}
+.card{position:relative}
+.heart{position:absolute;top:8px;right:10px;background:none;border:0;font-size:1.5rem;color:var(--gold);cursor:pointer;z-index:1}
+.extra{margin-top:12px}.extra .btn{margin:4px 0}
+.up{position:fixed;right:14px;bottom:14px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#141210;color:#e8cf8f;z-index:4}
 </style>
 </head>
 <body>
 
 <div class="top">Built to order · Designed by you</div>
 <header><div class="wrap">
-  <a class="brand" href="#top">PREM HOROLOGY</a>
+  <a class="brand" href="#top">MEDUSA</a>
   <nav><a href="#collection">Watches</a><a href="#categories">Collections</a><a href="#studio">Custom Studio</a><a href="#order">Bag (<span id="count">0</span>)</a></nav>
 </div></header>
 
@@ -172,6 +178,10 @@ header .wrap{padding:10px 0}nav{gap:10px;font-size:.6rem;letter-spacing:.1em}
   <h2>The <span class="gold">Collection</span></h2>
   <p class="sub">Signature designs. Every one can be customised.</p>
   <div class="filters opts" id="filters"></div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search watches, e.g. emerald" aria-label="Search watches">
+    <select id="sort" aria-label="Sort"><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+  </div>
   <div class="grid" id="cards"></div>
   <p class="compare"><button class="btn" type="button" id="compareBtn" disabled>Compare (0)</button></p>
 </div></section>
@@ -186,13 +196,15 @@ header .wrap{padding:10px 0}nav{gap:10px;font-size:.6rem;letter-spacing:.1em}
       <p>Estimated price</p>
       <div class="total" id="total" aria-live="polite"></div>
       <a class="btn solid" href="#order">Order this build</a> <button class="btn" type="button" id="addBuild">Add to bag</button>
+      <p class="extra"><button class="btn" type="button" id="surprise">Surprise me</button> <button class="btn" type="button" id="share">Share this design</button></p>
+      <p id="shared" aria-live="polite"></p>
     </div>
   </div>
 </div></section>
 
 <section><div class="wrap">
   <h2>Anatomy of a <span class="gold">build</span></h2>
-  <p class="sub">Four choices that define your watch.</p>
+  <p class="sub">The main choices that define your watch.</p>
   <div class="grid">
     <div class="card feature"><h3>The Case</h3><p>Gold tone for formal wear, steel for daily use, black for a bold, modern look.</p></div>
     <div class="card feature"><h3>The Dial</h3><p>The face of the watch. Sunburst shades change as light moves across them.</p></div>
@@ -206,7 +218,7 @@ header .wrap{padding:10px 0}nav{gap:10px;font-size:.6rem;letter-spacing:.1em}
   <p class="sub">Preview your case-back engraving and find your size.</p>
   <div class="studio">
     <div class="card">
-      <svg viewBox="0 0 200 200" width="220" role="img" aria-label="Case back engraving preview"><circle cx="100" cy="100" r="96" fill="#8f7337"/><circle cx="100" cy="100" r="84" fill="#c9a55c"/><circle cx="100" cy="100" r="62" fill="none" stroke="#5c4718"/><text x="100" y="72" text-anchor="middle" font-size="9" letter-spacing="3" fill="#3d2e0c">PREM HOROLOGY</text><text id="engraving" x="100" y="106" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15" fill="#2b2008">Your words</text></svg>
+      <svg viewBox="0 0 200 200" width="220" role="img" aria-label="Case back engraving preview"><circle cx="100" cy="100" r="96" fill="#8f7337"/><circle cx="100" cy="100" r="84" fill="#c9a55c"/><circle cx="100" cy="100" r="62" fill="none" stroke="#5c4718"/><text x="100" y="72" text-anchor="middle" font-size="9" letter-spacing="3" fill="#3d2e0c">MEDUSA</text><text id="engraving" x="100" y="106" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15" fill="#2b2008">Your words</text></svg>
       <input id="engrave" maxlength="18" placeholder="Type up to 18 letters" aria-label="Engraving text">
     </div>
     <div class="card">
@@ -226,6 +238,17 @@ header .wrap{padding:10px 0}nav{gap:10px;font-size:.6rem;letter-spacing:.1em}
     <div class="card step"><b>I</b><h3>Design</h3><p>Pick your case, dial, hands and strap.</p></div>
     <div class="card step"><b>II</b><h3>Confirm</h3><p>We agree on the final price, parts and delivery date.</p></div>
     <div class="card step"><b>III</b><h3>Build</h3><p>Your watch is assembled, checked and sent to you.</p></div>
+  </div>
+</div></section>
+
+<section id="guide"><div class="wrap">
+  <h2>Strap Guide</h2>
+  <p class="sub">Choose by how you will wear it.</p>
+  <div class="grid">
+    <div class="card feature"><h3>Office</h3><p>Black or brown leather sits flat under a shirt cuff. Pair it with an ivory or onyx dial.</p></div>
+    <div class="card feature"><h3>Everyday</h3><p>A steel bracelet copes with heat and sweat and goes with almost anything.</p></div>
+    <div class="card feature"><h3>Weddings</h3><p>A gold bracelet with a champagne dial suits festive clothing.</p></div>
+    <div class="card feature"><h3>Gifting</h3><p>Add a name or date as an engraving. Check the wrist size before you order.</p></div>
   </div>
 </div></section>
 
@@ -251,6 +274,7 @@ header .wrap{padding:10px 0}nav{gap:10px;font-size:.6rem;letter-spacing:.1em}
   <p id="status" aria-live="polite"></p>
 </div></section>
 </main>
+<a class="up" href="#top" aria-label="Back to top">↑</a>
 <dialog id="detail"></dialog>
 
 <footer><div class="wrap">
@@ -259,7 +283,7 @@ header .wrap{padding:10px 0}nav{gap:10px;font-size:.6rem;letter-spacing:.1em}
     <div><h4>Services</h4><a href="#size">Size guide</a><a href="#engrave">Engraving</a><a href="#order">Order enquiry</a></div>
     <div><h4>Help</h4><a href="#faq">Care and questions</a></div>
   </div>
-  <p class="brand">PREM HOROLOGY</p>
+  <p class="brand">MEDUSA</p>
   <p>Independent custom watch studio. Not affiliated with any watch brand. Prices are estimates until confirmed.</p>
 </div></footer>
 
@@ -272,18 +296,25 @@ const BASE_PRICE = 8999;  // sample price in rupees
 const OPTIONS = {
   "Case":  [["Gold","#c9a55c",1500],["Steel","#b9bcc0",0],["Black","#2b2a28",800]],
   "Dial":  [["Onyx","#0d0c0b",0],["Emerald","#0f3d2e",600],["Midnight","#101d3d",600],["Ivory","#e9e1cb",400],["Champagne","#c7ad74",900]],
+  "Bezel": [["Matching","",0],["Black","#161514",500],["Blue","#16285a",500],["Green","#104030",500]],
+  "Second hand": [["Matching","",0],["Red","#c22f26",150],["Blue","#2f6fd0",150]],
   "Hands": [["Gold","#e8c978",300],["Silver","#e4e6e9",0],["Black","#171614",0]],
-  "Strap": [["Black leather","#181513",0],["Brown leather","#4a2c18",200],["Gold bracelet","#b8944d",2200],["Steel bracelet","#8e9196",1400]]
+  "Strap": [["Black leather","#181513",0],["Navy leather","#17223b",200],["Green leather","#173425",200],["Brown leather","#4a2c18",200],["Gold bracelet","#b8944d",2200],["Steel bracelet","#8e9196",1400]]
 };
 // To use a real photo, upload it to an "images" folder and set img:"images/sovereign.jpg"
 const MODELS = [
   {name:"Sovereign", type:"Dress",     img:"", pick:{Case:0,Dial:0,Hands:0,Strap:0}},
-  {name:"Heritage",  type:"Dress",     img:"", pick:{Case:0,Dial:3,Hands:2,Strap:1}},
-  {name:"Verdant",   type:"Sport",     img:"", pick:{Case:1,Dial:1,Hands:1,Strap:3}},
-  {name:"Abyss",     type:"Sport",     img:"", pick:{Case:1,Dial:2,Hands:1,Strap:3}},
-  {name:"Imperial",  type:"Signature", img:"", pick:{Case:0,Dial:4,Hands:2,Strap:2}},
-  {name:"Eclipse",   type:"Signature", img:"", pick:{Case:2,Dial:0,Hands:0,Strap:0}}
+  {name:"Heritage",  type:"Dress",     img:"", pick:{Case:0,Dial:3,Hands:2,Strap:3}},
+  {name:"Verdant",   type:"Sport",     img:"", pick:{Case:1,Dial:1,Hands:1,Strap:5}},
+  {name:"Abyss",     type:"Sport",     img:"", pick:{Case:1,Dial:2,Hands:1,Strap:5}},
+  {name:"Imperial",  type:"Signature", img:"", pick:{Case:0,Dial:4,Hands:2,Strap:4}},
+  {name:"Eclipse",   type:"Signature", img:"", pick:{Case:2,Dial:0,Hands:0,Strap:0}},
+  {name:"Regent",    type:"Dress",     img:"", pick:{Case:1,Dial:3,Hands:2,Strap:1}},
+  {name:"Tide",      type:"Sport",     img:"", pick:{Case:1,Dial:2,Hands:1,Strap:5,Bezel:2,"Second hand":1}},
+  {name:"Gorgon",    type:"Signature", img:"", pick:{Case:2,Dial:1,Hands:0,Strap:2,Bezel:3}}
 ];
+const complete = pick => ({Bezel:0, "Second hand":0, ...pick});
+MODELS.forEach(m => m.pick = complete(m.pick));
 /* ====================== */
 
 const $ = id => document.getElementById(id);
@@ -293,7 +324,7 @@ const describe = p => Object.keys(OPTIONS).map(k => `${k}: ${OPTIONS[k][p[k]][0]
 
 let count = 0;
 function watch(p){
-  const [c,d,h,st] = ["Case","Dial","Hands","Strap"].map(k => OPTIONS[k][p[k]][1]);
+  const [c,d,h,st,bz,sh] = ["Case","Dial","Hands","Strap","Bezel","Second hand"].map(k => OPTIONS[k][p[k]][1]);
   const metal = OPTIONS.Strap[p.Strap][0].includes("bracelet");
   const u = "w" + (++count), url = x => `url(#${u}${x})`;
   const shade = (x, y1) => `<linearGradient id="${u}${x}" x1="0" y1="0" x2="1" y2="${y1}"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".22" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#000" stop-opacity=".05"/><stop offset=".72" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>`;
@@ -336,18 +367,18 @@ function watch(p){
     <path d="M266 198v24M271 198v24M276 198v24" stroke="#000" stroke-opacity=".4"/>
     <circle cx="153" cy="216" r="116" fill="#000" opacity=".4"/>
     ${metalFill('circle cx="150" cy="210" r="116"')}
-    <circle cx="150" cy="210" r="108" fill="${c}"/><circle cx="150" cy="210" r="108" fill="${url("s")}"/>
+    <circle cx="150" cy="210" r="108" fill="${bz||c}"/><circle cx="150" cy="210" r="108" fill="${url("s")}"/>
     ${edge}
     ${metalFill('circle cx="150" cy="210" r="100"')}
     <circle cx="150" cy="210" r="95" fill="${d}"/>${rays}
     <circle cx="150" cy="210" r="95" fill="${url("d")}" stroke="#000" stroke-width="2" stroke-opacity=".6"/>
     ${track}${index}
     <rect x="207" y="201" width="25" height="18" rx="1" fill="#f7f3e8" stroke="${h}" stroke-width="2"/><text class="date" x="219.5" y="214.5" text-anchor="middle" font-family="Jost,sans-serif" font-size="12" fill="#111">${new Date().getDate()}</text>
-    <text x="150" y="173" text-anchor="middle" fill="${h}" font-family="Cormorant Garamond,serif" font-size="19" letter-spacing="5">PREM</text>
-    <text x="150" y="185" text-anchor="middle" fill="${h}" font-family="Jost,sans-serif" font-size="6" letter-spacing="3">HOROLOGY</text>
+    <text x="150" y="173" text-anchor="middle" fill="${h}" font-family="Cormorant Garamond,serif" font-size="17" letter-spacing="4">MEDUSA</text>
+    <text x="150" y="185" text-anchor="middle" fill="${h}" font-family="Jost,sans-serif" font-size="6" letter-spacing="3">WATCHES</text>
     <text x="150" y="261" text-anchor="middle" fill="${h}" font-family="Jost,sans-serif" font-size="7" letter-spacing="3">CUSTOM BUILT</text>
     ${hand(56,6,-55,"hr")}${hand(84,4.5,60,"min")}
-    <g class="sec" transform="rotate(210 150 210)" stroke="${h}"><line x1="150" y1="234" x2="150" y2="122" stroke-width="1.4"/><circle cx="150" cy="230" r="3.5" fill="${h}"/></g>
+    <g class="sec" transform="rotate(210 150 210)" stroke="${sh||h}"><line x1="150" y1="234" x2="150" y2="122" stroke-width="1.4"/><circle cx="150" cy="230" r="3.5" fill="${sh||h}"/></g>
     <circle cx="150" cy="210" r="7" fill="${h}"/><circle cx="150" cy="210" r="2" fill="#222"/>
     <circle cx="150" cy="210" r="95" fill="${url("g")}"/>
   </svg>`;
@@ -367,11 +398,21 @@ const picture = m => m.img ? `<img src="${m.img}" alt="${m.name} watch">` : watc
 const clean = t => t.replace(/[<>&]/g, "");
 
 const picked = new Set();
-function showCards(type){
-  $("cards").innerHTML = MODELS.map((m,i) => type !== "All" && m.type !== type ? "" :
-    `<article class="card">${picture(m)}<h3>${m.name}</h3><p>${m.type} collection</p><div class="price">${money(price(m.pick))}</div><button class="btn" data-view="${i}">Details</button><button class="btn" data-add="${i}">Add to bag</button><label><input type="checkbox" data-compare="${i}" ${picked.has(i)?"checked":""}> Compare</label></article>`).join("");
-  $("filters").innerHTML = ["All",...new Set(MODELS.map(m => m.type))].map(t => `<button type="button" data-filter="${t}" aria-pressed="${t===type}">${t}</button>`).join("");
+let liked = new Set(), current = "All";
+try { liked = new Set(JSON.parse(localStorage.getItem("liked")) || []); } catch(e) {}
+function showCards(type = current){
+  current = type;
+  const q = $("search").value.trim().toLowerCase(), sort = $("sort").value;
+  const list = MODELS.map((m,i) => [m,i]).filter(([m]) =>
+    (type === "All" || (type === "Wishlist" ? liked.has(m.name) : m.type === type)) &&
+    `${m.name} ${m.type} ${describe(m.pick)}`.toLowerCase().includes(q));
+  if(sort) list.sort((x,y) => (price(x[0].pick) - price(y[0].pick)) * (sort === "low" ? 1 : -1));
+  $("cards").innerHTML = list.map(([m,i]) =>
+    `<article class="card"><button type="button" class="heart" data-like="${i}" aria-pressed="${liked.has(m.name)}" aria-label="Save ${m.name} to wishlist">${liked.has(m.name)?"♥":"♡"}</button>${picture(m)}<h3>${m.name}</h3><p>${m.type} collection</p><div class="price">${money(price(m.pick))}</div><button class="btn" data-view="${i}">Details</button><button class="btn" data-add="${i}">Add to bag</button><label><input type="checkbox" data-compare="${i}" ${picked.has(i)?"checked":""}> Compare</label></article>`).join("") || `<p class="sub">No watches here yet.</p>`;
+  $("filters").innerHTML = ["All",...new Set(MODELS.map(m => m.type)),"Wishlist"].map(t => `<button type="button" data-filter="${t}" aria-pressed="${t===type}">${t}</button>`).join("");
 }
+$("search").addEventListener("input", () => showCards());
+$("sort").addEventListener("change", () => showCards());
 showCards("All");
 document.querySelectorAll("[data-model-pic]").forEach(el => el.innerHTML = picture(MODELS[el.dataset.modelPic]));
 
@@ -390,7 +431,7 @@ $("compareBtn").addEventListener("click", () => {
 });
 
 let bag = [];
-try { bag = JSON.parse(localStorage.getItem("bag")) || []; } catch(e) {}
+try { bag = (JSON.parse(localStorage.getItem("bag")) || []).map(x => ({name:x.name, pick:complete(x.pick)})); } catch(e) {}
 const bagTotal = () => bag.reduce((t,x) => t + price(x.pick), 0);
 const bagText = () => bag.map(x => `${x.name} (${describe(x.pick)}) ${money(price(x.pick))}`).join("\n");
 
@@ -419,6 +460,12 @@ document.addEventListener("click", e => {
   if(d.key){ build[d.key] = +d.i; render(); }
   if(d.filter) showCards(d.filter);
   if(d.go) $("collection").scrollIntoView();
+  if(d.like){
+    const n = MODELS[d.like].name;
+    liked.has(n) ? liked.delete(n) : liked.add(n);
+    try { localStorage.setItem("liked", JSON.stringify([...liked])); } catch(e) {}
+    showCards();
+  }
   if(d.view) view(+d.view);
   if(d.add){ add(MODELS[d.add].name, MODELS[d.add].pick); b.textContent = "Added ✓"; }
   if(d.remove){ bag.splice(+d.remove, 1); showBag(); }
@@ -456,6 +503,20 @@ $("wrist").addEventListener("input", e => {
   $("size").textContent = `${w} cm wrist: try a ${w < 16 ? "36 to 38" : w < 17.5 ? "39 to 41" : "42 to 44"} mm case.`;
 });
 
+$("surprise").addEventListener("click", () => {
+  Object.keys(OPTIONS).forEach(k => build[k] = Math.floor(Math.random() * OPTIONS[k].length));
+  render();
+});
+$("share").addEventListener("click", async () => {
+  const link = location.href.split("#")[0] + "#build=" + Object.keys(OPTIONS).map(k => build[k]).join("-");
+  try { await navigator.clipboard.writeText(link); $("shared").textContent = "Link copied."; }
+  catch(e) { $("shared").textContent = link; }
+});
+const hash = location.hash.match(/^#build=([\d-]+)$/);
+if(hash){
+  hash[1].split("-").forEach((v,i) => { const k = Object.keys(OPTIONS)[i]; if(k && OPTIONS[k][v]) build[k] = +v; });
+  $("studio").scrollIntoView();
+}
 render();
 showBag();
 tick();
